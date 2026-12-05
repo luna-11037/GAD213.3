@@ -8,6 +8,8 @@ public class EnemySpawner : MonoBehaviour
 
     public static EnemySpawner Instance;
 
+    //Also add a despawn function
+
     private void Awake()
     {
         if (Instance == null)
