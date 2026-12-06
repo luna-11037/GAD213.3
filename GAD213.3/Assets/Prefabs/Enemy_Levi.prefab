@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8022432164249663889}
   - component: {fileID: 3469407288219140021}
   - component: {fileID: 5142707597690396763}
-  - component: {fileID: 2155573248468851843}
+  - component: {fileID: 2687309501102657980}
   m_Layer: 0
   m_Name: Enemy_Levi
   m_TagString: Untagged
@@ -113,7 +113,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &2155573248468851843
+--- !u!114 &2687309501102657980
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -122,8 +122,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 3149356203682633074}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 71c6664076af3474cba97ee657e96b15, type: 3}
+  m_Script: {fileID: 11500000, guid: ec5d1a4e30ae862458615ed9a2169c4f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyBase
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyLevi
   enemyIndex: 0
   spawnpointIndex: 0
+  killTime: 10

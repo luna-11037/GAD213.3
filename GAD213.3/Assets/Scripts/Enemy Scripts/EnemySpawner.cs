@@ -1,9 +1,12 @@
 using UnityEngine;
+using System.Collections;
 
 public class EnemySpawner : MonoBehaviour
 {
     [SerializeField] private Transform[] spawnpoints;
     [SerializeField] private GameObject[] enemyPrefabs;
+
+    public bool gameOver;
 
     private bool[] availableSpawnpoints;
     private bool[] enemySpawned;
@@ -27,6 +30,8 @@ public class EnemySpawner : MonoBehaviour
         availableSpawnpoints = new bool[spawnpoints.Length];
         enemySpawned = new bool[enemyPrefabs.Length];
 
+        gameOver = false;
+
         for (int i = 0; i < spawnpoints.Length; i++)
         {
             availableSpawnpoints[i] = true;
@@ -38,6 +43,11 @@ public class EnemySpawner : MonoBehaviour
 
     public void SpawnRandomEnemy()
     {
+        if (gameOver)
+        {
+            return;
+        }
+
         int enemyIndex = Random.Range(0, enemyPrefabs.Length);
 
         if (enemySpawned[enemyIndex])
@@ -71,5 +81,31 @@ public class EnemySpawner : MonoBehaviour
     {
         enemySpawned[enemyIndex] = false;
         availableSpawnpoints[spawnpointIndex] = true;
+
+        RespawnEnemy();
+    }
+
+    public void DespawnAllExcept(GameObject enemyToKeep)
+    {
+        EnemyBase[] enemies = FindObjectsByType<EnemyBase>(FindObjectsSortMode.None);
+
+        foreach (EnemyBase enemy in enemies)
+        {
+            if (enemy.gameObject != enemyToKeep)
+            {
+                enemy.Despawn();
+            }
+        }
+    }
+
+    public void RespawnEnemy()
+    {
+        StartCoroutine(SpawnDelay());
+    }
+
+    private IEnumerator SpawnDelay()
+    {
+        yield return new WaitForSeconds(1f);
+        SpawnRandomEnemy();
     }
 }
