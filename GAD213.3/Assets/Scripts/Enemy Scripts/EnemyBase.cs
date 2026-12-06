@@ -1,33 +1,27 @@
-
 using UnityEngine;
 
 public class EnemyBase : MonoBehaviour
 {
-    public GameObject enemyCharacter;
-    public static EnemyBase Instance;
-
-    private void Awake()
-    {
-        if (Instance == null) { 
-
-            Instance = this; }
-        else
-        {
-            Destroy(gameObject);
-        }
-    }
+    public int enemyIndex;
+    public int spawnpointIndex;
 
     protected virtual void Tame()
     {
     }
 
+    public virtual void Flash()
+    {
+    }
+
     protected virtual void Leave()
     {
+        EnemySpawner.Instance.Despawn(enemyIndex, spawnpointIndex);
         Destroy(gameObject);
     }
 
     protected virtual void Kill()
     {
+        EnemySpawner.Instance.Despawn(enemyIndex, spawnpointIndex);
         Destroy(gameObject);
     }
 }

@@ -1,14 +1,14 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
     [SerializeField] private Transform[] spawnpoints;
+    [SerializeField] private GameObject[] enemyPrefabs;
+
     private bool[] availableSpawnpoints;
+    private bool[] enemySpawned;
 
     public static EnemySpawner Instance;
-
-    //Also add a despawn function
 
     private void Awake()
     {
@@ -20,43 +20,56 @@ public class EnemySpawner : MonoBehaviour
         {
             Destroy(gameObject);
         }
-    
     }
+
     private void Start()
     {
         availableSpawnpoints = new bool[spawnpoints.Length];
+        enemySpawned = new bool[enemyPrefabs.Length];
 
         for (int i = 0; i < spawnpoints.Length; i++)
         {
             availableSpawnpoints[i] = true;
         }
+
+        SpawnRandomEnemy();
+        SpawnRandomEnemy();
     }
 
-    private void Update()
+    public void SpawnRandomEnemy()
     {
-        for (int i = 0; i < spawnpoints.Length; i++)
+        int enemyIndex = Random.Range(0, enemyPrefabs.Length);
+
+        if (enemySpawned[enemyIndex])
         {
-            if (availableSpawnpoints[i])
-            {
-                EnemyBase enemy = EnemyBase.Instance;
-                Spawn(enemy.enemyCharacter);
-            }
+            SpawnRandomEnemy();
+            return;
         }
 
-        return;
-    }
-
-    public void Spawn(GameObject enemyToSpawn)
-    {
         for (int i = 0; i < spawnpoints.Length; i++)
         {
             if (availableSpawnpoints[i])
             {
                 availableSpawnpoints[i] = false;
+                enemySpawned[enemyIndex] = true;
 
-                Instantiate(enemyToSpawn, spawnpoints[i].position, spawnpoints[i].rotation);
+                GameObject newEnemy = Instantiate(enemyPrefabs[enemyIndex],
+    spawnpoints[i].position,
+    spawnpoints[i].rotation);
+
+                EnemyBase enemy = newEnemy.GetComponent<EnemyBase>();
+
+                enemy.enemyIndex = enemyIndex;
+                enemy.spawnpointIndex = i;
+
                 return;
             }
         }
+    }
+
+    public void Despawn(int enemyIndex, int spawnpointIndex)
+    {
+        enemySpawned[enemyIndex] = false;
+        availableSpawnpoints[spawnpointIndex] = true;
     }
 }
