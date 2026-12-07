@@ -1641,6 +1641,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CandyManager
   candyText: {fileID: 1235756920}
+  candyPrefab: {fileID: 0}
+  playerCamera: {fileID: 0}
+  candyCount: 4
+  collectTime: 5
+  candySpawnpoints: []
   candyAmount: 0
 --- !u!4 &1837423748
 Transform:
