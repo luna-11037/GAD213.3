@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4834362885264070434}
   - component: {fileID: 3085893014528031351}
   - component: {fileID: 3097006822666355569}
+  - component: {fileID: 5519648713205262604}
   m_Layer: 0
   m_Name: Candy
   m_TagString: Candy
@@ -112,3 +113,15 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &5519648713205262604
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4272945224385528954}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7224281ad7a6ab24691510a909468fbf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CandyPickup
