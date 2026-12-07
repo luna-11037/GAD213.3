@@ -1,16 +1,28 @@
 using UnityEngine;
 
-public class EnemyBelz : MonoBehaviour
+public class EnemyBelz : EnemyBase
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private int requiredCandy = 2;
+    [SerializeField] private float killTime = 10f;
+
+    private float timer;
+
+    private void Update()
     {
-        
+        timer += Time.deltaTime;
+
+        if (timer >= killTime)
+        {
+            Kill();
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    public void GiveCandy()
     {
-        
+        if (CandyManager.Instance.candyAmount >= requiredCandy)
+        {
+            CandyManager.Instance.GiveCandy(requiredCandy);
+            Leave();
+        }
     }
 }

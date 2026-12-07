@@ -1,10 +1,15 @@
-using Unity.VisualScripting;
 using UnityEngine;
+using System.Collections;
 
 public class EnemySpawner : MonoBehaviour
 {
     [SerializeField] private Transform[] spawnpoints;
+    [SerializeField] private GameObject[] enemyPrefabs;
+
+    public bool gameOver;
+
     private bool[] availableSpawnpoints;
+    private bool[] enemySpawned;
 
     public static EnemySpawner Instance;
 
@@ -18,43 +23,89 @@ public class EnemySpawner : MonoBehaviour
         {
             Destroy(gameObject);
         }
-    
     }
+
     private void Start()
     {
         availableSpawnpoints = new bool[spawnpoints.Length];
+        enemySpawned = new bool[enemyPrefabs.Length];
+
+        gameOver = false;
 
         for (int i = 0; i < spawnpoints.Length; i++)
         {
             availableSpawnpoints[i] = true;
         }
+
+        SpawnRandomEnemy();
+        SpawnRandomEnemy();
     }
 
-    private void Update()
+    public void SpawnRandomEnemy()
     {
-        for (int i = 0; i < spawnpoints.Length; i++)
+        if (gameOver)
         {
-            if (availableSpawnpoints[i])
-            {
-                EnemyBase enemy = EnemyBase.Instance;
-                Spawn(enemy.enemyCharacter);
-            }
+            return;
         }
 
-        return;
-    }
+        int enemyIndex = Random.Range(0, enemyPrefabs.Length);
 
-    public void Spawn(GameObject enemyToSpawn)
-    {
+        if (enemySpawned[enemyIndex])
+        {
+            SpawnRandomEnemy();
+            return;
+        }
+
         for (int i = 0; i < spawnpoints.Length; i++)
         {
             if (availableSpawnpoints[i])
             {
                 availableSpawnpoints[i] = false;
+                enemySpawned[enemyIndex] = true;
 
-                Instantiate(enemyToSpawn, spawnpoints[i].position, spawnpoints[i].rotation);
+                GameObject newEnemy = Instantiate(enemyPrefabs[enemyIndex],
+    spawnpoints[i].position,
+    spawnpoints[i].rotation);
+
+                EnemyBase enemy = newEnemy.GetComponent<EnemyBase>();
+
+                enemy.enemyIndex = enemyIndex;
+                enemy.spawnpointIndex = i;
+
                 return;
             }
         }
+    }
+
+    public void Despawn(int enemyIndex, int spawnpointIndex)
+    {
+        enemySpawned[enemyIndex] = false;
+        availableSpawnpoints[spawnpointIndex] = true;
+
+        RespawnEnemy();
+    }
+
+    public void DespawnAllExcept(GameObject enemyToKeep)
+    {
+        EnemyBase[] enemies = FindObjectsByType<EnemyBase>(FindObjectsSortMode.None);
+
+        foreach (EnemyBase enemy in enemies)
+        {
+            if (enemy.gameObject != enemyToKeep)
+            {
+                enemy.Despawn();
+            }
+        }
+    }
+
+    public void RespawnEnemy()
+    {
+        StartCoroutine(SpawnDelay());
+    }
+
+    private IEnumerator SpawnDelay()
+    {
+        yield return new WaitForSeconds(1f);
+        SpawnRandomEnemy();
     }
 }

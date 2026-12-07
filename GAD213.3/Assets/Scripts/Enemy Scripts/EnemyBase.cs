@@ -1,33 +1,47 @@
-
 using UnityEngine;
 
 public class EnemyBase : MonoBehaviour
 {
-    public GameObject enemyCharacter;
-    public static EnemyBase Instance;
+    public int enemyIndex;
+    public int spawnpointIndex;
 
-    private void Awake()
-    {
-        if (Instance == null) { 
-
-            Instance = this; }
-        else
-        {
-            Destroy(gameObject);
-        }
-    }
+    protected bool enemyLeft;
 
     protected virtual void Tame()
     {
     }
 
+    public virtual void Flash()
+    {
+    }
+
     protected virtual void Leave()
     {
+        if (EnemySpawner.Instance.gameOver)
+        {
+            return;
+        }
+        enemyLeft = true;
+        Despawn();
+    }
+
+    public void Despawn()
+    {
+        Debug.Log("DESPAWNING: " + gameObject.name);
+
+        EnemySpawner.Instance.Despawn(enemyIndex, spawnpointIndex);
         Destroy(gameObject);
     }
 
     protected virtual void Kill()
     {
-        Destroy(gameObject);
+        if(enemyLeft)
+        {
+            return;
+        }
+
+        EnemySpawner.Instance.gameOver = true;
+        EnemySpawner.Instance.DespawnAllExcept(gameObject);
+        GameManager.Instance.deathScreen.active = true;
     }
 }

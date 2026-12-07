@@ -1,16 +1,24 @@
 using UnityEngine;
 
-public class EnemyLevi : MonoBehaviour
+public class EnemyLevi : EnemyBase
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private float killTime = 10f;
+
+    private float timer;
+
+    private void Update()
     {
-        
+        timer += Time.deltaTime;
+
+        if (timer >= killTime)
+        {
+            Kill();
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    public override void Flash()
     {
-        
+        Debug.Log("LEVI FLASHED");
+        Leave();
     }
 }

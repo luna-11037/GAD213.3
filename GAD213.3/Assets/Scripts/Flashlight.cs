@@ -2,15 +2,40 @@ using UnityEngine;
 
 public class Flashlight : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] private Camera playerCamera;
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        
+        if (Input.GetMouseButtonDown(0))
+        {
+            Ray ray = playerCamera.ScreenPointToRay(Input.mousePosition);
+            RaycastHit hit;
+
+            if (Physics.Raycast(ray, out hit))
+            {
+                EnemyBase enemy = hit.collider.GetComponentInParent<EnemyBase>();
+
+                if (enemy != null)
+                {
+                    enemy.Flash();
+                }
+            }
+        }
+
+        if (Input.GetMouseButtonDown(1))
+        {
+            Ray ray = playerCamera.ScreenPointToRay(Input.mousePosition);
+            RaycastHit hit;
+
+            if (Physics.Raycast(ray, out hit))
+            {
+                EnemyBelz belz = hit.collider.GetComponentInParent<EnemyBelz>();
+
+                if (belz != null)
+                {
+                    belz.GiveCandy();
+                }
+            }
+        }
     }
 }
