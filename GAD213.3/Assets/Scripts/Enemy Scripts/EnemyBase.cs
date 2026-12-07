@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class EnemyBase : MonoBehaviour
 {
@@ -7,12 +8,21 @@ public class EnemyBase : MonoBehaviour
 
     protected bool enemyLeft;
 
+    [SerializeField] private GameObject light;
+    [SerializeField] private float lightTimer = 0.3f;
+
+    protected void Start()
+    {
+        light.active = false;
+    }
     protected virtual void Tame()
     {
     }
 
     public virtual void Flash()
     {
+        light.active = true;
+        StartCoroutine(FlashVisual());
     }
 
     protected virtual void Leave()
@@ -27,15 +37,13 @@ public class EnemyBase : MonoBehaviour
 
     public void Despawn()
     {
-        Debug.Log("DESPAWNING: " + gameObject.name);
-
         EnemySpawner.Instance.Despawn(enemyIndex, spawnpointIndex);
         Destroy(gameObject);
     }
 
     protected virtual void Kill()
     {
-        if(enemyLeft)
+        if (enemyLeft)
         {
             return;
         }
@@ -43,5 +51,11 @@ public class EnemyBase : MonoBehaviour
         EnemySpawner.Instance.gameOver = true;
         EnemySpawner.Instance.DespawnAllExcept(gameObject);
         GameManager.Instance.deathScreen.active = true;
+    }
+
+    protected IEnumerator FlashVisual()
+    {
+        yield return new WaitForSeconds(lightTimer);
+        light.active = false;
     }
 }

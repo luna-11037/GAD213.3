@@ -5,10 +5,13 @@ public class EnemyStan : EnemyBase
     [SerializeField] private float timer = 5f;
 
     private float currentTime;
+    [SerializeField] private EnemyTimerBar timerBar;
 
     private void Update()
     {
         currentTime += Time.deltaTime;
+
+        timerBar.UpdateBar(timer - currentTime, timer);
 
         if (currentTime >= timer)
         {

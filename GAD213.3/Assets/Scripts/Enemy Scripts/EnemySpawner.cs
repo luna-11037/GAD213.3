@@ -8,6 +8,9 @@ public class EnemySpawner : MonoBehaviour
 
     public bool gameOver;
 
+    public int lucyPreviousMethod = 0;
+    public int lucyCount = 0;
+
     private bool[] availableSpawnpoints;
     private bool[] enemySpawned;
 

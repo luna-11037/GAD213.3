@@ -5,16 +5,17 @@ public class EnemyLucy : EnemyBase
 {
     [SerializeField] private int requiredCandy = 2;
 
-    private int previousMethod = 0;
-    private int count = 0;
-
     [SerializeField] private float killTime = 10f;
 
     private float timer;
 
+    [SerializeField] private EnemyTimerBar timerBar;
+
     private void Update()
     {
         timer += Time.deltaTime;
+
+        timerBar.UpdateBar(killTime - timer, killTime);
 
         if (timer >= killTime)
         {
@@ -38,18 +39,18 @@ public class EnemyLucy : EnemyBase
 
     private void CheckMethod(int method)
     {
-        if (previousMethod == method)
+        if (EnemySpawner.Instance.lucyPreviousMethod == method)
         {
-            count++;
+            EnemySpawner.Instance.lucyCount++;
         }
         else
         {
-            count = 1;
+            EnemySpawner.Instance.lucyCount = 1;
         }
 
-        previousMethod = method;
+        EnemySpawner.Instance.lucyPreviousMethod = method;
 
-        if (count == 3)
+        if (EnemySpawner.Instance.lucyCount >= 3)
         {
             Kill();
         }
