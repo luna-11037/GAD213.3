@@ -35,7 +35,15 @@ public class Flashlight : MonoBehaviour
                 {
                     belz.GiveCandy();
                 }
+
+                EnemyLucy lucy = hit.collider.GetComponentInParent<EnemyLucy>();
+
+                if (lucy != null)
+                {
+                    lucy.GiveCandy();
+                }
             }
+
         }
     }
 }
