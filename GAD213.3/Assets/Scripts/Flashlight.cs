@@ -13,15 +13,27 @@ public class Flashlight : MonoBehaviour
 
             if (Physics.Raycast(ray, out hit))
             {
-                Debug.Log("Hit: " + hit.collider.name);
-
                 EnemyBase enemy = hit.collider.GetComponentInParent<EnemyBase>();
 
                 if (enemy != null)
                 {
-                    Debug.Log("Enemy type: " + enemy.GetType().Name);
-                    Debug.Log("Enemy detected!");
                     enemy.Flash();
+                }
+            }
+        }
+
+        if (Input.GetMouseButtonDown(1))
+        {
+            Ray ray = playerCamera.ScreenPointToRay(Input.mousePosition);
+            RaycastHit hit;
+
+            if (Physics.Raycast(ray, out hit))
+            {
+                EnemyBelz belz = hit.collider.GetComponentInParent<EnemyBelz>();
+
+                if (belz != null)
+                {
+                    belz.GiveCandy();
                 }
             }
         }

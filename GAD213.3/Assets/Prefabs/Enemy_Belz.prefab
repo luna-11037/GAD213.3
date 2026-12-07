@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 9162705112773900138}
   - component: {fileID: 7579546252532475688}
   - component: {fileID: 2953688507950878238}
-  - component: {fileID: 6892104626619614583}
+  - component: {fileID: 3172753672050544795}
   m_Layer: 0
   m_Name: Enemy_Belz
   m_TagString: Untagged
@@ -113,7 +113,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &6892104626619614583
+--- !u!114 &3172753672050544795
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -122,8 +122,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 820036799771594569}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 71c6664076af3474cba97ee657e96b15, type: 3}
+  m_Script: {fileID: 11500000, guid: 6f86cd405f61be54a88574ef91a37a5e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyBase
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBelz
   enemyIndex: 0
   spawnpointIndex: 0
+  requiredCandy: 2
+  killTime: 10
